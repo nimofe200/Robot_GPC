@@ -30,6 +30,56 @@ var objetivos = {
     RotacionPinzaZ: 0,
     Apertura: 0
 };
+ const velocidad = 2;
+const controls = {
+    moveForward: false,
+    moveBackward: false,
+    moveLeft: false,
+    moveRight: false
+};
+// Event listeners para controles
+document.addEventListener('keydown', (event) => {
+    switch (event.code) {
+        case 'ArrowUp':
+        case 'KeyW':
+            controls.moveForward = true;
+            break;
+        case 'ArrowLeft':
+        case 'KeyA':
+            controls.moveLeft = true;
+            break;
+        case 'ArrowRight':
+        case 'KeyD':
+            controls.moveRight = true;
+            break;
+        case 'ArrowDown':
+        case 'KeyS':
+            controls.moveBackward = true;
+            break;
+    }
+});
+
+
+document.addEventListener('keyup', (event) => {
+    switch (event.code) {
+        case 'ArrowUp':
+        case 'KeyW':
+            controls.moveForward = false;
+            break;
+        case 'ArrowLeft':
+        case 'KeyA':
+            controls.moveLeft = false;
+            break;
+        case 'ArrowRight':
+        case 'KeyD':
+            controls.moveRight = false;
+            break;
+        case 'ArrowDown':
+        case 'KeyS':
+            controls.moveBackward = false;
+            break;
+    }
+});
 
 const textureLoader = new THREE.TextureLoader();
 const texturaPared1 = textureLoader.load('images/im1.png');
@@ -445,6 +495,20 @@ function updateAspectRatio()
 
 function update()
 {
+
+  //Mover el robot con las teclas
+  if (controls.moveForward) {
+    robot.position.z -= velocidad;
+  }
+  if (controls.moveBackward) {
+    robot.position.z += velocidad;
+  }
+  if (controls.moveLeft) {
+    robot.position.x -= velocidad;
+  }
+  if (controls.moveRight) {
+    robot.position.x += velocidad;
+  }
   // Cambios para actualizar la camara segun mvto del raton
   cameraControls.update();
   actualizarAnimacion();
